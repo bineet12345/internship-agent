@@ -1,0 +1,1 @@
+export const ROLES: [string, string][] = [["ai", "AI"], ["ml", "Machine learning"], ["data", "Data"], ["backend", "Backend"], ["frontend", "Frontend"], ["fullstack", "Full stack"], ["software", "Software"]];

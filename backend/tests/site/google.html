@@ -1,0 +1,28 @@
+<!doctype html><title>Internship form</title>
+<style>.pg{display:none}.pg.on{display:block}[role=option]{display:none}[role=listbox].open [role=option]{display:block}[role=button],[role=radio],[role=checkbox],[role=listbox]{display:inline-block;padding:4px;border:1px solid #999;margin:3px;min-width:12px;min-height:12px}</style>
+<form data-google-form onsubmit="return false"><h1>AI Intern application</h1>
+<div class="pg on" role="list">
+<div role="listitem"><div><div role="heading"><span>Full Name</span><span aria-label="Required question"> *</span></div><input type="text"></div></div>
+<div role="listitem"><div role="heading">Email<span aria-label="Required question"> *</span></div><input type="email"></div>
+<div role="listitem"><div role="heading">WhatsApp number (10 digit)<span aria-label="Required question"> *</span></div><input type="text"></div>
+<div role="listitem"><div role="heading">Year of study<span aria-label="Required question"> *</span></div><div role="radiogroup"><div role="radio" aria-checked="false" data-value="Second Year"></div>Second Year<div role="radio" aria-checked="false" data-value="Third Year"></div>Third Year<div role="radio" aria-checked="false" data-value="Final Year"></div>Final Year</div></div>
+<div role="listitem"><div role="heading">CGPA<span aria-label="Required question"> *</span></div><div role="listbox"><div role="option" data-value="">Choose</div><div role="option" data-value="Below 7">Below 7</div><div role="option" data-value="7 - 8">7 - 8</div><div role="option" data-value="8.1 - 9">8.1 - 9</div></div></div>
+<div role="listitem"><div role="heading">Which of these have you used?</div><div role="list"><div role="listitem"><div role="checkbox" aria-checked="false" data-answer-value="Python"></div>Python</div><div role="listitem"><div role="checkbox" aria-checked="false" data-answer-value="Kubernetes"></div>Kubernetes</div><div role="listitem"><div role="checkbox" aria-checked="false" data-answer-value="LangChain"></div>LangChain</div></div></div>
+<div role="listitem"><div role="heading">Gender<span aria-label="Required question"> *</span></div><div role="radiogroup"><div role="radio" aria-checked="false" data-value="Female"></div>Female<div role="radio" aria-checked="false" data-value="Male"></div>Male<div role="radio" aria-checked="false" data-value="Prefer not to say"></div>Prefer not to say</div></div>
+<div role="button" onclick="go()"><span>Next</span></div><p id="err"></p></div>
+<div class="pg" role="list">
+<div role="listitem"><div role="heading">GitHub link</div><input type="text"></div>
+<div role="listitem"><div role="heading">Why do you want this internship?<span aria-label="Required question"> *</span></div><textarea></textarea></div>
+<div role="button"><span>Back</span></div><div role="button" onclick="send()"><span>Submit</span></div></div></form>
+<script>
+const P=[...document.querySelectorAll('.pg')];
+document.querySelectorAll('[role=radio]').forEach(r=>r.onclick=()=>{r.parentElement.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked','false'));r.setAttribute('aria-checked','true')});
+document.querySelectorAll('[role=checkbox]').forEach(r=>r.onclick=()=>r.setAttribute('aria-checked',r.getAttribute('aria-checked')!=='true'));
+document.querySelectorAll('[role=listbox]').forEach(l=>l.onclick=(e)=>{const o=e.target.closest('[role=option]');if(o&&l.classList.contains('open')){l.querySelectorAll('[role=option]').forEach(x=>x.setAttribute('aria-selected',x===o));l.classList.remove('open')}else l.classList.add('open')});
+// Hidden pages are removed from the document, as Google does.
+const second=P[1];second.remove();
+const read=(pg)=>[...pg.querySelectorAll(':scope>[role=listitem]')].map(i=>[i.querySelector('[role=heading]').innerText.replace(/\s*\*$/,''),[...i.querySelectorAll('[aria-checked=true]')].map(x=>x.dataset.value||x.dataset.answerValue).join('|')||(i.querySelector('[aria-selected=true]')||{dataset:{}}).dataset.value||(i.querySelector('input,textarea')||{}).value||'']);
+let first;
+function go(){first=read(P[0]);const bad=first.filter((r,i)=>!r[1]&&P[0].querySelectorAll(':scope>[role=listitem]')[i].querySelector('[aria-label="Required question"]'));if(bad.length){err.textContent='This is a required question';return}P[0].replaceWith(second);second.classList.add('on')}
+async function send(){await fetch('/google-submit',{method:'POST',body:JSON.stringify(Object.fromEntries([...first,...read(second)]))});history.replaceState(0,'','/forms/d/e/x/formResponse');document.querySelector('form').innerHTML='<div>Your response has been recorded.</div>'}
+</script>

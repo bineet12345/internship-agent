@@ -1,0 +1,20 @@
+<!doctype html><title>Apply</title>
+<style>.pretty input{position:absolute;opacity:0;width:0;height:0}.pretty label{border:1px solid;padding:4px;margin:3px}.opts{border:1px solid}.hp{position:absolute;left:-9999px;width:0;height:0;overflow:hidden}</style>
+<form action="/company-submit" method="post" enctype="multipart/form-data">
+<label for="fn">First Name *</label><input id="fn" name="first_name" required>
+<label for="ln">Last Name *</label><input id="ln" name="last_name" required>
+<label for="em">Email *</label><input id="em" type="email" name="email" required>
+<label for="ph">Phone</label><input id="ph" type="tel" name="phone">
+<div class="hp"><label for="hp">Leave this empty</label><input id="hp" name="website_hp"></div>
+<div class="field"><label>Resume/CV *<input type="file" name="resume" accept=".pdf,.docx" required></label></div>
+<div class="field"><label for="cl">Cover Letter</label><input id="cl" type="file" name="cover_letter"></div>
+<label for="loc">Current city *</label><input id="loc" role="combobox" aria-autocomplete="list" name="city" autocomplete="off"><div id="lo" class="opts"></div>
+<label for="dg">Degree *</label><select id="dg" name="degree" required><option value="">Select</option><option value="1">M.Tech / MS</option><option value="2">B.Tech / B.E.</option><option value="3">Other</option></select>
+<label for="gy">Graduation year *</label><input id="gy" type="number" name="grad" required>
+<fieldset class="pretty"><legend>Are you willing to relocate to Bengaluru? *</legend><input type="radio" id="r1" name="relocate" value="y" required><label for="r1">Yes</label><input type="radio" id="r2" name="relocate" value="n"><label for="r2">No</label></fieldset>
+<label for="li">LinkedIn Profile</label><input id="li" name="linkedin">
+<label for="sal">Expected stipend</label><input id="sal" name="stipend">
+<label><input type="checkbox" name="consent" required> I agree to the privacy policy *</label>
+<!--extra--><button type="submit">Submit application</button></form>
+<script>const C=['Bhubaneswar, Odisha, India','Mumbai, Maharashtra, India','Pune, Maharashtra, India','Punnapra, Kerala, India'];
+loc2=document.getElementById('loc');loc2.oninput=loc2.onclick=()=>{lo.innerHTML='';const v=loc2.value.toLowerCase();setTimeout(()=>{lo.innerHTML='';C.filter(c=>c.toLowerCase().includes(v)).forEach(c=>{const d=document.createElement('div');d.setAttribute('role','option');d.textContent=c;d.onmousedown=(e)=>{e.preventDefault();loc2.value=c;lo.innerHTML=''};lo.append(d)})},150)}</script>
